@@ -52,7 +52,7 @@ bool OpenArmHW::parse_config(const hardware_interface::HardwareInfo& info) {
   // Parse CAN-FD enable (default: true for V10)
   it = info.hardware_parameters.find("can_fd");
   if (it == info.hardware_parameters.end()) {
-    can_fd_ = true;  // Default to true for V10
+    can_fd_ = false;  // Default to false for V10
   } else {
     // Handle both "true"/"True" and "false"/"False"
     std::string value = it->second;

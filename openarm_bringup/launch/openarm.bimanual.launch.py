@@ -23,13 +23,13 @@ from launch.actions import DeclareLaunchArgument, TimerAction, OpaqueFunction
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
+from launch.conditions import IfCondition
 
 # All accepted arm_type values
 VALID_ARM_TYPES = {
     "v1.0", "v10", "v1_0", "openarm_v1.0", "openarm_v10", "openarm_v1_0",
     "v2.0", "v20", "v2_0", "openarm_v2.0", "openarm_v20", "openarm_v2_0",
 }
-
 
 def resolve_arm_config(arm_type_str: str) -> tuple[str, str]:
     """
@@ -210,6 +210,11 @@ def generate_launch_description():
             default_value="openarm_bimanual_controllers.yaml",
             description="Controllers file to use.",
         ),
+        DeclareLaunchArgument(
+            'enable_joystick',
+            default_value='False',
+            description='Whether to launch joystick nodes.'
+        )
     ]
 
     description_package = LaunchConfiguration("description_package")
@@ -282,6 +287,9 @@ def generate_launch_description():
         )]
     )
 
+    # joystick support
+    enable_joystick = LaunchConfiguration('enable_joystick')
+
     LAUNCH_DELAY_SECONDS = 1.0
 
     return LaunchDescription(
@@ -294,5 +302,21 @@ def generate_launch_description():
                         actions=[controller_spawner_func]),
             TimerAction(period=LAUNCH_DELAY_SECONDS, actions=[
                         gripper_controller_spawner]),
+            Node(
+                package="joy",
+                executable="joy_node",
+                name="joy_node",
+                output="screen",
+                emulate_tty=True,
+                condition=IfCondition(enable_joystick) 
+            ),
+            Node(
+                package="openarm_joy2control",
+                executable="joy_joint_node",
+                name="joy_joint_node",
+                output="screen",
+                emulate_tty=True,
+                condition=IfCondition(enable_joystick),
+            )
         ]
     )

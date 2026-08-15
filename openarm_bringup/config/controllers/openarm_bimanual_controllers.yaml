@@ -30,7 +30,8 @@ controller_manager:
       type: joint_trajectory_controller/JointTrajectoryController
 
     left_gripper_controller:
-      type: joint_trajectory_controller/JointTrajectoryController
+      type: forward_command_controller/ForwardCommandController
+      # type: joint_trajectory_controller/JointTrajectoryController
 
     right_forward_position_controller:
       type: forward_command_controller/ForwardCommandController
@@ -42,7 +43,8 @@ controller_manager:
       type: joint_trajectory_controller/JointTrajectoryController
 
     right_gripper_controller:
-      type: joint_trajectory_controller/JointTrajectoryController
+      type: forward_command_controller/ForwardCommandController
+      # type: joint_trajectory_controller/JointTrajectoryController
 
 left_forward_position_controller:
   ros__parameters:
@@ -116,6 +118,7 @@ left_gripper_controller:
   ros__parameters:
     joints:
       - openarm_left_finger_joint1
+    interface_name: position
     command_interfaces:
       - position
     state_interfaces:
@@ -197,6 +200,7 @@ right_gripper_controller:
   ros__parameters:
     joints:
       - openarm_right_finger_joint1
+    interface_name: position
     command_interfaces:
       - position
     state_interfaces:

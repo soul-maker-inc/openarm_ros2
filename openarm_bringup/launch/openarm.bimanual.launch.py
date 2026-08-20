@@ -214,6 +214,11 @@ def generate_launch_description():
             'enable_joystick',
             default_value='False',
             description='Whether to launch joystick nodes.'
+        ),
+        DeclareLaunchArgument(
+            'enable_remote_teleop',
+            default_value='False',
+            description='Whether to launch Remote TeleOP nodes.'
         )
     ]
 
@@ -290,6 +295,9 @@ def generate_launch_description():
     # joystick support
     enable_joystick = LaunchConfiguration('enable_joystick')
 
+    # remote teleop support
+    enable_remote_teleop = LaunchConfiguration('enable_remote_teleop')
+
     LAUNCH_DELAY_SECONDS = 1.0
 
     return LaunchDescription(
@@ -317,6 +325,14 @@ def generate_launch_description():
                 output="screen",
                 emulate_tty=True,
                 condition=IfCondition(enable_joystick),
+            ),
+            Node(
+                package="remote_teleop",
+                executable="remote_teleop_node",
+                name="remote_teleop_node",
+                output="screen",
+                emulate_tty=True,
+                condition=IfCondition(enable_remote_teleop),
             )
         ]
     )
